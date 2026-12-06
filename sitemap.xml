@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://kirayebag.az/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="az" href="https://kirayebag.az/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kirayebag.az/ru"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kirayebag.az/?lang=en"/>
+  </url>
+  <url>
+    <loc>https://kirayebag.az/ru</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="az" href="https://kirayebag.az/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kirayebag.az/ru"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kirayebag.az/?lang=en"/>
+  </url>
+</urlset>

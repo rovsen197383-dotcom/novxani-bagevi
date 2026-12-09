@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirayə Kabinet</title>
+<meta name="description" content="Bağ evi və mənzil sahibi üçün pulsuz kabinet: bronlar, təqvim, vəsiqə, müqavilə və imza, WhatsApp mesajları, xərclər və hesabat. Məlumatlar yalnız telefonunuzda saxlanılır.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F4E4A">
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="icon" href="/app/icon-192.png">
+<link rel="apple-touch-icon" href="/app/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sakit, işgüzar, sahibin dəftəri. IDEA: kirayə jurnalı. PICTURE: bron kartları. COLOUR: dərin yaşıl + krem + terrakota. TYPE: Inter. LAYOUT: bir sütun, alt tablar. */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#0f1d1b);--card:light-dark(#ffffff,#182b28);--ink:light-dark(#17211f,#e9efe9);--mut:light-dark(#5b6763,#9fb0ab);--line:light-dark(#e3dccf,#2a403c);--g:#1f4e4a;--acc:#c4521d;--ok:#1f8a4c;--warn:#b7791f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#lock[hidden]{display:none!important}
+header{background:var(--g);color:#fff;padding:18px 18px 22px}
+header h1{margin:0;font-size:24px;line-height:1.1}
+header p{margin:4px 0 0;font-size:14px;opacity:.8}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);z-index:5}
+nav.tabs button{background:none;border:0;padding:10px 2px 12px;font-size:12px;font-weight:600;color:var(--mut);min-height:58px;cursor:pointer}
+nav.tabs button b{display:block;font-size:20px;line-height:1.2}
+nav.tabs button[aria-selected=true]{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+h2{font-size:20px;margin:6px 0 12px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+textarea{min-height:90px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.btn{border:0;border-radius:12px;padding:12px 16px;min-height:46px;font-weight:700;cursor:pointer;background:var(--g);color:#fff}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.acc{background:var(--acc)}
+.btn.red{background:transparent;color:#c0392b;border:1px solid #c0392b55}
+.btn:disabled{opacity:.5}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav.tabs button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.pill.ok{color:var(--ok);border-color:#1f8a4c55}.pill.warn{color:var(--warn);border-color:#b7791f66}
+.money{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.muted{color:var(--mut);font-size:14px}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.helper{background:light-dark(#fbf3ec,#1d2f2c);border:1px dashed var(--acc);border-radius:16px;padding:14px;margin-bottom:6px}
+.status{font-size:14px;margin-top:8px;min-height:20px}
+</style>
+<header><h1>Kirayə Kabinet</h1><p id="hSub">Məlumatlar yalnız bu telefonda saxlanılır</p></header>
+<div id="lock" hidden class="lock" style="position:fixed;inset:0;z-index:50;background:var(--g);color:#fff;display:grid;place-items:center;padding:24px">
+<form id="lockF" style="width:min(320px,100%);text-align:center"><h2 style="margin:0 0 6px;font-size:26px">Kirayə Kabinet</h2><p style="opacity:.85;margin:0 0 16px">PIN kodu daxil edin</p>
+<input id="lockIn" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN kod" style="text-align:center;font-size:28px;letter-spacing:8px;background:#fff;color:#111">
+<button class="btn acc" style="width:100%;margin-top:12px" type="submit">Aç</button><p id="lockSt" style="min-height:22px"></p></form></div>
+<main class="wrap">
+<div id="conn" class="note">Yüklənir…</div>
+
+<section id="v-today" hidden>
+<style>
+.tday h3{margin:0 0 8px;font-size:15px;color:var(--mut);font-weight:600}
+.ti{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.ti:first-of-type{border-top:0}
+.ti .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--bg);flex:none}
+.bigadd{width:100%;font-size:18px;min-height:58px;margin-bottom:12px}
+</style>
+<h2 id="tTitle">Bu gün</h2>
+<button class="btn acc bigadd" data-go="form">+ Yeni bron</button>
+<div class="card tday"><h3>Bu gün</h3><div id="tToday"></div></div>
+<div class="card tday"><h3>Sabah</h3><div id="tTom"></div></div>
+<div class="card tday"><h3>Qalıq borcu olanlar</h3><div id="tDebt"></div></div>
+<div class="card tday"><h3>Yaxın 7 gün</h3><div id="tWeek"></div></div>
+</section>
+
+<section id="v-list" hidden>
+<style>
+.bk{cursor:pointer}
+.bk h3{margin:0;font-size:17px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;font-size:13px;color:var(--mut)}
+.sum div span{display:block;color:var(--ink);font-size:16px}
+</style>
+<div class="row"><h2 class="sp">Bronlar</h2><button class="btn acc" data-go="form">+ Yeni bron</button></div>
+<div class="row" style="margin-bottom:10px" role="tablist"><button class="btn" id="mList" type="button">📋 Siyahı</button><button class="btn alt" id="mCal" type="button">📅 Təqvim</button></div>
+<div id="calBox" hidden>
+<style>
+.calh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.calh b{flex:1;text-align:center;font-size:18px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .wd{font-size:12px;color:var(--mut);text-align:center;font-weight:600}
+.cal button{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:2px;font-size:14px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.cal button.busy{background:var(--g);color:#fff;border-color:var(--g)}
+.cal button.over{background:#c0392b;border-color:#c0392b;color:#fff}
+.cal button.today{outline:3px solid var(--acc);outline-offset:-3px}
+.cal button.sel{box-shadow:0 0 0 3px var(--acc)}
+.cal button small{font-size:10px;font-weight:600;opacity:.9;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cal .pad{visibility:hidden}
+</style>
+<div class="card"><div class="calh"><button class="btn alt" id="cPrev" type="button" aria-label="Əvvəlki ay">‹</button><b id="cTitle"></b><button class="btn alt" id="cNext" type="button" aria-label="Növbəti ay">›</button></div>
+<div class="cal" id="cal"></div>
+<p class="note">Yaşıl — dolu gecə, qırmızı — üst-üstə düşən bronlar. Günə toxunun.</p></div>
+<div id="cDay"></div>
+</div>
+<div id="listBox">
+<input id="q" type="search" placeholder="Ad və ya telefonla axtar" aria-label="Axtar">
+<div class="row" style="margin:10px 0"><select id="flt" aria-label="Filtr" style="width:auto"><option value="up">Gələcək və bu gün</option><option value="all">Hamısı</option><option value="debt">Qalığı olanlar</option><option value="cancelled">Ləğv olunanlar</option></select></div>
+<div id="list"></div>
+</div>
+</section>
+
+<section id="v-form" hidden>
+<style>
+#idPrev{max-width:100%;border-radius:12px;margin-top:8px;display:none}
+.mic.on{background:#c0392b}
+</style>
+<h2 id="fTitle">Yeni bron</h2>
+<div class="helper">
+<div class="row"><label class="btn alt" style="margin:0;color:var(--ink)">📷 Vəsiqənin arxa tərəfi<input id="idFile" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden></label>
+<button class="btn alt mic" id="micB" type="button" hidden>🎤 Səslə de</button></div>
+<img id="idPrev" alt="Şəxsiyyət vəsiqəsinin şəkli">
+<p class="note" style="margin-top:6px">Vəsiqənin <b>arxa tərəfini</b> çəkin — aşağıdakı «&lt;&lt;&lt;» olan 3 sətirdən ad, vəsiqə №, FİN və doğum tarixi avtomatik oxunur. İnternet lazımdır, süni intellekt yoxdur.</p>
+<label for="voice">Səslə və ya yazı ilə qeyd</label>
+<textarea id="voice" placeholder="Məsələn: Anar, 0501234567, 12 nəfər, 20 dekabrdan 22-sinə, 400 manat, 100 beh verdi"></textarea>
+<button class="btn" id="parseB" type="button" style="margin-top:8px">Sahələri doldur</button>
+<div class="status" id="aiSt" aria-live="polite"></div>
+</div>
+<form id="bf">
+<label for="f_name">Ad, soyad</label><input id="f_name" required>
+<div id="blk" class="helper" style="margin-top:10px;border-color:#c0392b;background:light-dark(#fdecea,#3a1d1b)" hidden></div>
+<div id="known" class="helper" style="margin-top:10px" hidden></div>
+<div class="grid2">
+<div><label for="f_phone">Telefon</label><input id="f_phone" inputmode="tel"></div>
+<div><label for="f_guests">Qonaq sayı</label><input id="f_guests" type="number" min="1" inputmode="numeric"></div>
+<div><label for="f_idNo">Vəsiqə №</label><input id="f_idNo"></div>
+<div><label for="f_fin">FİN</label><input id="f_fin"></div>
+<div><label for="f_birth">Doğum tarixi</label><input id="f_birth" type="date"></div>
+<div><label for="f_status">Status</label><select id="f_status"><option value="planned">Gözlənilir</option><option value="in">Gəlib (evdədir)</option><option value="done">Bitib</option><option value="cancelled">Ləğv olunub</option></select></div>
+<div><label for="f_checkIn">Giriş</label><input id="f_checkIn" type="date" required></div>
+<div><label for="f_checkOut">Çıxış</label><input id="f_checkOut" type="date" required></div>
+<div><label for="f_total">Ümumi məbləğ, ₼</label><input id="f_total" type="number" min="0" inputmode="decimal"></div>
+<div><label for="f_paid">Alınıb (beh), ₼</label><input id="f_paid" type="number" min="0" inputmode="decimal"></div>
+</div>
+<label for="f_notes">Qeyd</label><textarea id="f_notes"></textarea>
+<div id="ovl" class="helper" style="margin-top:10px;border-color:#c0392b" hidden></div>
+<div class="row" style="margin-top:14px"><button class="btn" type="submit">Yadda saxla</button><button class="btn alt" type="button" data-go="list">Ləğv et</button></div>
+<div class="status" id="saveSt" aria-live="polite"></div>
+</form>
+</section>
+
+<section id="v-detail" hidden>
+<style>
+.kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 10px;font-size:15px}
+.kv dt{color:var(--mut)}.kv dd{margin:0}
+.doc img{max-width:100%;border-radius:12px;border:1px solid var(--line)}
+#sig{width:100%;height:200px;background:#fff;border:2px dashed var(--line);border-radius:12px;touch-action:none;display:block}
+#ctext{white-space:pre-wrap;font-size:14px;background:var(--bg);padding:12px;border-radius:12px;max-height:320px;overflow:auto}
+</style>
+<button class="btn alt" data-go="list">← Bronlar</button>
+<div class="card" style="margin-top:12px"><h2 id="dName" style="margin-top:0"></h2><dl class="kv" id="dKv"></dl>
+<div class="row" style="margin-top:14px" id="dAct"></div>
+<div class="row" style="margin-top:10px"><button class="btn alt" id="editB">Düzəliş et</button><button class="btn red" id="delB">Sil</button></div>
+<div class="status" id="actSt" aria-live="polite"></div></div>
+<div class="card"><h3 style="margin:0 0 8px">WhatsApp mesajı</h3><div id="dWa" class="row"></div><p class="note" id="waNote"></p></div>
+<div class="card" id="blCard"><h3 style="margin:0 0 8px">Qara siyahı</h3><div id="blState"></div>
+<div id="blForm" hidden><label for="blReason">Səbəb</label><input id="blReason" placeholder="Məs.: əşya sındırdı, ödəmədi, gecə səs-küy"><div class="row" style="margin-top:8px"><button class="btn red" id="blSave" type="button" style="background:#c0392b;color:#fff">Qara siyahıya sal</button><button class="btn alt" id="blCancel" type="button">Ləğv</button></div></div></div>
+<div class="card doc"><h3 style="margin:0 0 8px">Şəxsiyyət vəsiqəsi</h3><div id="dId"></div></div>
+<div class="card doc"><h3 style="margin:0 0 8px">Müqavilə</h3><div id="dCon"></div>
+<details id="signBox" style="margin-top:10px"><summary class="btn alt" style="display:inline-block">✍️ Telefonda imzalat</summary>
+<div id="ctext" style="margin-top:10px"></div>
+<label>Kirayəçinin imzası (barmaqla)</label><canvas id="sig"></canvas>
+<div class="row" style="margin-top:8px"><button class="btn" id="signSave">İmzala və saxla</button><button class="btn alt" id="sigClr" type="button">Təmizlə</button></div></details>
+<div class="row" style="margin-top:10px"><label class="btn alt" style="margin:0;color:var(--ink)">📄 Kağız müqavilənin şəkli<input id="conFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden></label></div>
+<div class="status" id="docSt" aria-live="polite"></div></div>
+</section>
+
+<section id="v-exp" hidden>
+<style>.ex{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.ex:last-child{border:0}</style>
+<h2>Xərclər</h2>
+<form class="card" id="ef">
+<div class="grid2">
+<div><label for="e_date">Tarix</label><input id="e_date" type="date" required></div>
+<div><label for="e_cat">Növ</label><select id="e_cat"><option>Qaz</option><option>İşıq</option><option>Su</option><option>Təmizlik</option><option>Təmir</option><option>Hovuz</option><option>Digər</option></select></div>
+<div><label for="e_amount">Məbləğ, ₼</label><input id="e_amount" type="number" min="0" inputmode="decimal" required></div>
+<div><label for="e_note">Qeyd</label><input id="e_note"></div>
+</div>
+<button class="btn" style="margin-top:12px" type="submit">Xərc əlavə et</button>
+</form>
+<div class="row"><label for="eMonth" style="margin:0">Ay</label><input id="eMonth" type="month" style="width:auto"></div>
+<div class="card" id="exList" style="margin-top:10px"></div>
+</section>
+
+<section id="v-rep" hidden>
+<style>
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.big .card{margin:0}.big b{display:block;font-size:clamp(20px,6vw,28px);font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--g)}
+</style>
+<h2>Hesabat</h2>
+<div class="row" style="margin-bottom:12px"><label for="rMonth" style="margin:0">Ay</label><input id="rMonth" type="month" style="width:auto"></div>
+<div class="big" id="rep"></div>
+<div class="card" style="margin-top:12px" id="rep2"></div>
+</section>
+
+<section id="v-set" hidden>
+<h2>Ayarlar</h2>
+<form class="card" id="sf">
+<label for="s_owner">Ev sahibinin adı</label><input id="s_owner">
+<label for="s_addr">Evin ünvanı</label><input id="s_addr">
+<div class="grid2"><div><label for="s_sv">Sahibin vəsiqəsi (Ş/V)</label><input id="s_sv"></div><div><label for="s_otel">Sahibin telefonu</label><input id="s_otel" inputmode="tel"></div></div>
+<label>Sahibin imzası (bir dəfə çəkin — hər müqaviləyə avtomatik düşəcək)</label>
+<img id="oSigImg" alt="Sahibin imzası" style="display:none;max-width:280px;background:#fff;border-radius:10px;border:1px solid var(--line)">
+<canvas id="osig" style="width:100%;height:160px;background:#fff;border:2px dashed var(--line);border-radius:12px;touch-action:none;display:block;margin-top:6px"></canvas>
+<div class="row" style="margin-top:6px"><button class="btn alt" type="button" id="osClr">Təmizlə</button><button class="btn alt" type="button" id="osSave">İmzanı saxla</button></div>
+<label for="s_tpl">Müqavilə mətni</label><textarea id="s_tpl" style="min-height:260px"></textarea>
+<p class="note">Avtomatik dolan sahələr: {wifi} {wifi_parol} {giris_saat} {cixis_saat} {ad} {telefon} {vesiqe} {fin} {dogum} {giris} {cixis} {giris_s} {cixis_s} {gun} {gunluk} {qonaq} {mebleg} {mebleg_n} {beh} {qaliq} {sahib} {sahib_sv} {sahib_tel} {unvan} {xerite} {tarix} {tarix_s}.</p>
+<div class="grid2"><div><label for="s_wifi">Wi-Fi adı</label><input id="s_wifi" autocomplete="off"></div><div><label for="s_wpass">Wi-Fi parolu</label><input id="s_wpass" autocomplete="off"></div>
+<div><label for="s_in">Giriş saatı</label><input id="s_in" type="time"></div><div><label for="s_out">Çıxış saatı</label><input id="s_out" type="time"></div></div>
+<label for="s_map">Xəritə linki (Google Maps)</label><input id="s_map" inputmode="url" placeholder="https://maps.google.com/?q=...">
+<label for="s_lang">Səslə qeyd dili</label><select id="s_lang"><option value="az-AZ">Azərbaycanca</option><option value="ru-RU">Русский</option><option value="tr-TR">Türkçe</option><option value="en-US">English</option></select>
+<label for="s_w1">WhatsApp: bron təsdiqi</label><textarea id="s_w1"></textarea>
+<label for="s_w4">WhatsApp: giriş məlumatı (Wi-Fi, saat)</label><textarea id="s_w4" style="min-height:160px"></textarea>
+<label for="s_w5">WhatsApp: çıxış xatırlatması</label><textarea id="s_w5"></textarea>
+<label for="s_w2">WhatsApp: ünvan və qaydalar</label><textarea id="s_w2"></textarea>
+<label for="s_w3">WhatsApp: təşəkkür və rəy</label><textarea id="s_w3"></textarea>
+<button class="btn" type="submit" style="margin-top:12px">Yadda saxla</button><div class="status" id="setSt" aria-live="polite"></div>
+</form>
+<div class="card"><h3 style="margin:0 0 8px">⛔ Qara siyahı</h3><div id="blList"></div></div>
+<div class="card"><h3 style="margin:0 0 8px">🔒 PIN kod</h3><p class="muted" style="margin:0 0 8px" id="pinState"></p>
+<div class="row"><input id="pinIn" type="password" inputmode="numeric" autocomplete="new-password" placeholder="4–8 rəqəm" style="width:auto;flex:1"><button class="btn" type="button" id="pinSet">Qoy</button><button class="btn alt" type="button" id="pinOff">Sil</button></div><div class="status" id="pinSt" aria-live="polite"></div></div>
+<div class="card"><h3 style="margin:0 0 8px">💾 Ehtiyat nüsxə</h3><p class="muted" style="margin:0 0 8px">Bütün məlumatlar yalnız bu telefonda saxlanılır. Ayda bir dəfə ehtiyat faylı endirin və WhatsApp-da özünüzə və ya Google Drive-a göndərin. Yeni telefonda «Bərpa et» ilə geri qaytarın.</p>
+<div class="row"><button class="btn" type="button" id="bkOut">⬇️ Ehtiyat faylı endir</button><label class="btn alt" style="margin:0;color:var(--ink)">⬆️ Bərpa et<input id="bkIn" type="file" accept="application/json,.json" hidden></label></div><div class="status" id="bkSt" aria-live="polite"></div></div>
+<p class="note">Kirayə Kabinet pulsuzdur. Server yoxdur: qonaqların sənədləri heç yerə göndərilmir, yalnız bu telefonda qalır. Qonaqlardan sənədləri saxlamaq üçün razılıq alın. Brauzerin məlumatlarını təmizləsəniz, kabinet də silinər — ehtiyat nüsxəni unutmayın.</p>
+<p class="note"><a href="/" style="color:inherit">kirayebag.az</a></p>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Bölmələr">
+<button data-go="today" aria-selected="true"><b>🏠</b>Bu gün</button>
+<button data-go="list"><b>📋</b>Bronlar</button>
+<button data-go="exp"><b>🧾</b>Xərclər</button>
+<button data-go="rep"><b>📊</b>Hesabat</button>
+<button data-go="set"><b>⚙️</b>Ayarlar</button>
+</nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmtD=s=>s?s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4):'—';
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const man=v=>Math.round(num(v)).toLocaleString('az')+' ₼';
+const nights=b=>b.checkIn&&b.checkOut?Math.max(1,Math.round((new Date(b.checkOut)-new Date(b.checkIn))/864e5)):0;
+const DEF_TPL="Mənzil kirayə Müqaviləsi\n\nBakı şəhəri, {tarix_s}\n\nBiz aşağıda imza edənlər, bir tərəfdən Kirayəçi adlandırılacaq fiziki şəxs {ad} şəxsində, digər tərəfdən Kirayəyə verən adlandırılacaq {sahib} şəxsində aşağıdakı şərtlərlə həmin müqaviləni bağlayırıq.\n\n1. Müqavilənin predmeti və müddəti.\n1.1 Müqavilənin predmeti Kirayəyə verənin mülkiyyətində olan {unvan} ünvanında yerləşən bağ evini və onun daxilində yerləşən hovuzudur.\n1.2 Bu evin kirayə müqaviləsi {gun} gün müddətinə, yəni {giris_s} tarixdən {cixis_s} tarixədək bağlanır və tərəflərin imzaladığı andan qüvvəyə minir. Müqavilənin qüvvədə olma müddəti qurtardıqdan sonra, əgər tərəflər onun şərtlərini yerinə yetirməkdə davam edərlərsə müqavilə qeyri-müəyyən müddətə təzələnmiş hesab olunur.\n\n2. Kirayəyə verənin hüquq və vəzifələri.\n2.1 Yaşayış sahəsi yalnız ailələrə kirayə verilir. Tək şəxslərə və ya ailə üzvü olmayan qruplara verilmir.\n2.2 Kirayə müqaviləsi bağlandığı gün və ya növbəti gün Kirayəyə verən müqavilə ilə şərtləşdirilmiş məbləğ müqabilində müqavilənin predmetini, {unvan} ünvanında yerləşən evin üçüncü şəxsin yüklülüyündən azad formada Kirayəçinin istifadəsinə verir.\n2.3 Kirayəyə verən kirayə verdiyi mənzildə olan əşyaların siyahısını iki nüsxədə tərtib edir, həmin siyahını hər iki tərəf imzalayır və hər tərəfdə bir nüsxə saxlanılır. Tərəflər arasında müqavilənin müddəti bitdikdə və ya hər hansı başqa formada müqaviləyə xitam verildikdə kirayəyə verilmiş mənzil və əşyalar tərtib olunmuş siyahıya əsasən adi köhnəlmə dərəcəsi nəzərə alınmaqla geri qaytarılır.\n2.4 Kirayəyə verən mənzilinə adi köhnəlmədən artıq və əşyaların hər hansı birinin olmaması ilə əlaqədar çatışmamazlıqların aradan qaldırılması ilə Kirayəçiyə müraciət etdikdən sonra həmin qüsurlar ağlabatan müddətdə aradan qaldırılmadıqda qanunvericiliklə müəyyən edilmiş qaydada məhkəməyə müraciət edilə bilər.\n2.5 Kirayəçi mənzilə saat 14:00-dan etibarən daxil ola bilər. Kirayə müddəti başa çatdıqda Kirayəçi mənzili və əmlakı saat 12:00-dək boşaltmalı və Kirayəyə verənə təhvil verməlidir. Vaxtında boşaldılmadıqda, hər başlanmış saat üçün əlavə haqq tutula bilər.\n\n3. Kirayəçinin hüquq və vəzifələri.\n3.1 Kirayə verən yaşayış sahəsini işlək və təmiz vəziyyətdə kirayəçiyə təqdim etməlidir.\n3.2 Kirayəçi kirayə verilmiş əmlakdan, o cümlədən hovuzdan səliqəli və təhlükəsizlik qaydalarına uyğun istifadə etməlidir. Kirayəçi əmlaka və hovuz avadanlıqlarına zərər vurarsa, dəymiş ziyanı ödəməlidir.\n3.3 Ərazidə narkotik vasitələrdən, psixotrop maddələrdən, həmçinin qanunsuz fəaliyyətlərdən istifadə və ya saxlanılması qəti qadağandır.\n3.4 Əmlakda yüksək səsyayım etmək, qonşulara narahatlıq yaratmaq qadağandır.\n3.5 Əmlakın üçüncü şəxslərə təhvil verilməsi yalnız kirayə verənin razılığı ilə mümkündür.\n3.6 Hovuzdan istifadə edərkən təhlükəsizlik qaydalarına əməl olunmalıdır. Uşaqlar yalnız böyüklərin müşayiəti ilə çimməlidirlər.\n3.7 Hovuz ətrafında sındırıcı əşya (şüşə, kəskin predmet və s.) istifadə etmək qadağandır.\n3.8 Hovuz suyunun keyfiyyətinə və texniki xidmətinə kirayə verən cavabdehdir, lakin istifadə zamanı baş verə biləcək hər hansı qəza və sağlamlıq problemlərinə görə məsuliyyət kirayəçinin üzərindədir.\n3.9 Hovuzdan çıxarkən səthlər yaş və sürüşkən ola bilər. Kirayəçi və onun qonaqları ehtiyatlı davranmalı, bu səbəbdən baş verə biləcək hər hansı qəza və xəsarətə görə məsuliyyəti öz üzərlərinə götürürlər.\n3.10 Əmlakda və onun ərazisində pişiklərin və itlərin saxlanılması və gətirilməsi qəti qadağandır.\n3.11 Evin otaqlarında siqaret çəkmək qəti qadağandır.\n3.12 Evin daxilində küçə ayaqqabısı ilə gəzmək qadağandır. Kirayəçi və qonaqları evə daxil olarkən ayaqqabılarını çıxarmalıdırlar.\n\n4. Hesablaşmaq qaydaları.\n4.1 Kirayə haqqı və ödəniş qaydası:\n• Günlük kirayə haqqı: {gunluk} manat.\n• Ümumi ödəniş məbləği: {mebleg_n} manat.\n• Ödəniş müqavilə imzalandıqda nağd və ya bank köçürməsi ilə həyata keçirilir.\n\n5. Kirayə müqaviləsinin pozulması.\n5.1 Kirayəyə verən aşağıdakı hallarda kirayə müqaviləsini vaxtından əvvəl poza bilər.\na) Kirayəçi kirayəyə verilən mənzili, əmlakı kirayə müqaviləsində göstərilən təyinatı üzrə istifadə etmədikdə.\nb) Kirayəçi kirayəyə verilən mənzili, əmlakı qəsd və ya ehtiyatsızlıq nəticəsində pisləşdirdikdə və ya xarab etdikdə.\nc) Kirayəçi kirayə haqqını vaxtında ödəmədikdə.\n\nDigər Şərtlər.\n6. Bu müqavilə Azərbaycan dilində tərtib olunur, hər biri eyni hüquqi qüvvəyə malik iki nüsxədən ibarətdir və hər iki tərəf təsdiq edir. Kirayə müqaviləsinin nüsxələrindən biri Kirayə verəndə, digəri isə Kirayəçidə saxlanılır.\n7. Bu müqavilə ilə əlaqədar tərəflər arasında mübahisələr qanunvericiliklə nəzərdə tutulmuş qaydada Azərbaycan Respublikası məhkəmələri tərəfindən həll edilir.\n\n8. Tərəflərin ünvan və rekvizitləri.\nKirayəçi:\nA.S. {ad}\nŞ/V {vesiqe}\nTel: {telefon}\n\nKirayəyə verən:\nA.S. {sahib}\nŞ/V {sahib_sv}\nTel: {sahib_tel}";
+const STAT={planned:'Gözlənilir',in:'Gəlib',done:'Bitib',cancelled:'Ləğv olunub'};
+const WA={w1:'Salam, {ad}! Bronunuz təsdiqləndi ✅\n📅 {giris} – {cixis}\n👥 {qonaq} nəfər\n💰 Ümumi: {mebleg}, beh: {beh}, qalıq: {qaliq}\nGiriş saat {giris_saat}, çıxış saat {cixis_saat}. Gözləyirik! 🏡',
+ w4:'Salam, {ad}! Sizi gözləyirik 🏡\n\n🟢 Giriş: {giris}, saat {giris_saat}-dan\n🔴 Çıxış: {cixis}, saat {cixis_saat}-dək\n\n📶 Wi-Fi: {wifi}\n🔑 Parol: {wifi_parol}\n\n📍 Ünvan: {unvan}\nXəritə: {xerite}\n\nSualınız olsa, yazın 🙂',
+ w5:'Salam, {ad}! Xatırladırıq: çıxış bu gün saat {cixis_saat}-dək 🙏 Açarları və evi təhvil verməyi unutmayın. Qalıq ödəniş: {qaliq}. Bizi seçdiyiniz üçün təşəkkür edirik! 🏡',
+ w2:'Salam, {ad}! Ünvan: {unvan}\nXəritə: {xerite}\nQaydalar: ev heyvanı qəbul edilmir, 23:00-dan sonra səs-küy olmasın, hovuzdan ehtiyatla istifadə edin. Sualınız olsa, yazın 🙂',
+ w3:'Salam, {ad}! Bizdə qaldığınız üçün təşəkkür edirik 🙏 Rəyinizi bizim üçün yazsanız çox şad olarıq. Yenidən gözləyirik! 🏡'};
+const tel=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===10&&d[0]==='0')d='994'+d.slice(1);else if(d.length===9)d='994'+d;return d};
+const addDays=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+let db=null,assets=null,dict=null;
+let B=[],E=[],S={owner:'',addr:'',sv:'',otel:'',map:'',lang:'az-AZ',tpl:DEF_TPL},cur=null,editId=null,idAsset=null,idBlob=null;
+
+/* local storage (IndexedDB) — no server, no AI */
+const URLS={};const U=id=>URLS[id]||'';
+let idb=null;
+function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open('kirayeKabinet',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('docs');d.createObjectStore('files')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+const tx=(st,mode,fn)=>new Promise((res,rej)=>{const t=idb.transaction(st,mode),o=t.objectStore(st);const r=fn(o);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||{code:'quota_exceeded'})});
+const getAll=st=>new Promise((res,rej)=>{const out=[];const c=idb.transaction(st).objectStore(st).openCursor();c.onsuccess=()=>{const k=c.result;if(k){out.push([k.key,k.value]);k.continue()}else res(out)};c.onerror=()=>rej(c.error)});
+const LIS=[];
+async function emit(){const all=await getAll('docs');
+ for(const l of LIS){if(l.col){const docs=all.filter(([k])=>k.startsWith(l.col+'/')).map(([k,v])=>({id:k.slice(l.col.length+1),data:()=>v}));l.cb({docs})}
+  else{const f=all.find(([k])=>k===l.doc);l.cb({exists:!!f,data:()=>f&&f[1]})}}}
+const docRef=p=>({set:async o=>{await tx('docs','readwrite',s=>s.put(o,p));await emit()},
+ update:async o=>{const old=await tx('docs','readonly',s=>s.get(p));await tx('docs','readwrite',s=>s.put({...(old||{}),...o},p));await emit()},
+ delete:async()=>{await tx('docs','readwrite',s=>s.delete(p));await emit()},
+ get:()=>tx('docs','readonly',s=>s.get(p)),
+ onSnapshot:(cb)=>{LIS.push({doc:p,cb});emit()}});
+const dbShim={doc:docRef,collection:n=>({doc:id=>docRef(n+'/'+id),onSnapshot:(cb)=>{LIS.push({col:n,cb});emit()}})};
+const assetShim={upload:async blob=>{const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await tx('files','readwrite',s=>s.put(blob,id));URLS[id]=URL.createObjectURL(blob);return{id}}};
+function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+async function shareBlob(blob,name,text){const f=new File([blob],name,{type:blob.type||'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name,text:text||''});return true}return false}
+
+/* ID card: MRZ reading with Tesseract (OCR program, not AI) */
+let tessP=null;
+function loadTess(){if(!tessP)tessP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=async()=>{try{const w=await Tesseract.createWorker('eng');await w.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<',preserve_interword_spaces:'0'});res(w)}catch(e){tessP=null;rej(e)}};sc.onerror=()=>{tessP=null;rej(new Error('net'))};document.head.appendChild(sc)});return tessP}
+async function prepImg(file,part){const bm=await createImageBitmap(file);const W=bm.width,H=bm.height;const y0=Math.round(H*part);const ch=H-y0;const sc=Math.min(2.5,1800/W);
+ const c=document.createElement('canvas');c.width=Math.round(W*sc);c.height=Math.round(ch*sc);const g=c.getContext('2d');g.drawImage(bm,0,y0,W,ch,0,0,c.width,c.height);
+ const d=g.getImageData(0,0,c.width,c.height),a=d.data;let sum=0;for(let i=0;i<a.length;i+=4){const v=a[i]*.3+a[i+1]*.59+a[i+2]*.11;a[i]=v;sum+=v}const mean=sum/(a.length/4);
+ for(let i=0;i<a.length;i+=4){const v=a[i]<mean*.78?0:255;a[i]=a[i+1]=a[i+2]=v}g.putImageData(d,0,0);return c}
+const DIG={O:'0',Q:'0',D:'0',I:'1',L:'1',Z:'2',S:'5',B:'8',G:'6',T:'7'};
+const dg=x=>x.replace(/[A-Z]/g,c=>DIG[c]||c);
+const LET={'0':'O','1':'I','5':'S','8':'B','2':'Z','6':'G'};
+const lt=x=>x.replace(/[0-9]/g,c=>LET[c]||c);
+function chk(str){const w=[7,3,1];let t=0;for(let i=0;i<str.length;i++){const c=str[i];const v=c==='<'?0:/\d/.test(c)?+c:c.charCodeAt(0)-55;t+=v*w[i%3]}return t%10}
+function ymd(x,future){if(!/^\d{6}$/.test(x))return'';let y=+x.slice(0,2);const m=+x.slice(2,4),d=+x.slice(4,6);if(m<1||m>12||d<1||d>31)return'';const cy=new Date().getFullYear()%100;y+=future?2000:(y>cy?1900:2000);return y+'-'+pad(m)+'-'+pad(d)}
+const nm=x=>lt(x).replace(/<+/g,' ').trim().toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());
+function parseMRZ(text){const L=text.toUpperCase().replace(/[ \t]/g,'').split(/\n+/).map(x=>x.replace(/[^A-Z0-9<]/g,'')).filter(x=>x.length>=20&&/</.test(x));
+ const r={};if(!L.length)return null;
+ // TD3 passport (2 x 44)
+ const p1=L.findIndex(x=>/^P[A-Z<]/.test(x)&&x.length>=36);
+ if(p1>=0&&L[p1+1]){const a=L[p1],b=L[p1+1];const nmPart=a.slice(5).split('<<');r.name=nm((nmPart[0]||'')+' '+(nmPart.slice(1).join(' ')||''));r.idNo=b.slice(0,9).replace(/</g,'');r.birth=ymd(dg(b.slice(13,19)));const fin=b.slice(28,42).replace(/</g,'');if(/^[A-Z0-9]{7}$/.test(fin))r.fin=fin;return r}
+ // TD1 ID card (3 x 30)
+ let i1=L.findIndex(x=>/^[IAC][A-Z<]?[A-Z<]{3}/.test(x)&&/AZE|AZ[E3]/.test(x.slice(0,8)));if(i1<0)i1=L.findIndex(x=>/^I/.test(x));
+ const l1=i1>=0?L[i1]:'',l2=i1>=0?L[i1+1]||'':L.find(x=>/^\d{6,}/.test(dg(x.slice(0,7))))||'',l3=i1>=0?L[i1+2]||'':L.find(x=>/<<[A-Z]/.test(x)&&!/\d/.test(x))||'';
+ if(l1){let doc=l1.slice(5,14).replace(/</g,'');doc=lt(doc.slice(0,2))+dg(doc.slice(2));if(/^[A-Z]{1,3}\d{5,8}$/.test(doc))r.idNo=doc;
+  const opt=l1.slice(15,30).replace(/</g,'');const fin=opt.match(/[A-Z0-9]{7}/);if(fin)r.fin=fin[0]}
+ if(l2){const bd=dg(l2.slice(0,6));const b=ymd(bd);if(b)r.birth=b}
+ if(l3&&/<</.test(l3)){const [sur,...giv]=l3.split('<<').filter(Boolean);r.name=nm((sur||'')+' '+giv.join(' '))}
+ return (r.name||r.idNo||r.birth)?r:null}
+async function readID(file,st){const w=await loadTess();let best=null;
+ for(const part of[0.45,0,0.3]){st('Vəsiqə oxunur… ('+(part===0.45?'1':part===0?'2':'3')+'/3)');const c=await prepImg(file,part);const {data}=await w.recognize(c);const r=parseMRZ(data.text);
+  if(r){const n=['name','idNo','birth','fin'].filter(k=>r[k]).length;if(!best||n>best.n)best={...r,n};if(n>=3)break}}
+ return best}
+
+/* note parser: rule-based, no AI */
+const MONTHS=[['yanvar','январ','jan'],['fevral','феврал','feb'],['mart','март','mar'],['aprel','апрел','apr'],['may','ма[йя]','may'],['iyun','июн','jun'],['iyul','июл','jul'],['avqust','август','aug'],['sentyabr','сентябр','sep'],['oktyabr','октябр','oct'],['noyabr','ноябр','nov'],['dekabr','декабр','dec']];
+function parseNote(src){const r={};let s=' '+src.replace(/ё/gi,'е')+' ';const cut=m=>{s=s.replace(m,' '.repeat(m.length))};
+ const ph=s.match(/(?:\+?994|\b0)[\s-]?\(?\d{2}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}\b/);if(ph){r.phone=ph[0].replace(/[^\d+]/g,'');cut(ph[0])}
+ let low=s.toLowerCase();
+ const pd=low.match(/(?:beh|behi|avans|qabaqcadan|предоплат\w*|задат\w*|аванс\w*|deposit)\D{0,14}?(\d{2,6})/)||low.match(/(\d{2,6})\s*(?:manat|azn|₼|ман\w*)?\s*(?:beh|behi|avans|предоплат\w*|задат\w*|аванс\w*|deposit)/);
+ if(pd){r.paid=+pd[1];cut(s.slice(pd.index,pd.index+pd[0].length));low=s.toLowerCase()}
+ const tt=low.match(/(\d{2,6})\s*(?:manat|azn|₼|ман\w*|man\b)/)||low.match(/(?:ümumi|cəmi|qiymət|итого|всего|сумма|цена)\D{0,10}(\d{2,6})/);
+ if(tt){r.total=+tt[1];cut(s.slice(tt.index,tt.index+tt[0].length));low=s.toLowerCase()}
+ const gs=low.match(/(\d{1,3})\s*(?:nəfər|nefer|nəfərlik|qonaq|adam|человек\w*|чел\b|гост\w*|people|guests?)/);if(gs){r.guests=+gs[1];cut(s.slice(gs.index,gs.index+gs[0].length));low=s.toLowerCase()}
+ const ng=low.match(/(\d{1,2})\s*(?:gecə\w*|gün\w*|sutka\w*|ноч\w*|сут\w*|дн[яеи]\w*|день|nights?)/);if(ng){r.nights=+ng[1];cut(s.slice(ng.index,ng.index+ng[0].length));low=s.toLowerCase()}
+ const D=[];
+ const reN=/(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?/g;let m;while((m=reN.exec(low))){const d=+m[1],mo=+m[2];if(d>=1&&d<=31&&mo>=1&&mo<=12)D.push({d,m:mo,y:m[3]?(m[3].length===2?2000+ +m[3]:+m[3]):0,at:m.index})}
+ if(!D.length){const mre=new RegExp(MONTHS.map(x=>x.join('|')).join('|'),'g');let prev=0;
+  while((m=mre.exec(low))){const mi=MONTHS.findIndex(x=>new RegExp('^(?:'+x.join('|')+')').test(m[0]));const seg=low.slice(Math.max(prev,m.index-40),m.index);
+   const nums=[...seg.matchAll(/(?<!\d)(\d{1,2})(?!\d)/g)].map(x=>+x[1]).filter(x=>x>=1&&x<=31);
+   if(!nums.length){const after=low.slice(m.index+m[0].length,m.index+m[0].length+6).match(/^\D{0,3}(\d{1,2})(?!\d)/);if(after)nums.push(+after[1])}
+   nums.forEach(d=>D.push({d,m:mi+1,y:0,at:m.index}));prev=m.index+m[0].length}}
+ const t=today();const iso=x=>{let y=x.y||+t.slice(0,4);let v=y+'-'+pad(x.m)+'-'+pad(x.d);if(!x.y&&v<addDays(t,-2))v=(y+1)+v.slice(4);return v};
+ if(D.length){r.checkIn=iso(D[0]);if(D[1]){let o=iso(D[1]);if(o<=r.checkIn)o=(+o.slice(0,4)+1)+o.slice(4);r.checkOut=o}else r.checkOut=addDays(r.checkIn,r.nights||1)}
+ const nmM=src.match(/(?:ad[ıi]?|имя|зовут)\s*[:\-]?\s*([A-ZƏÜÖĞIŞÇА-ЯЁ][\wəüöğışçа-яё]+(?:\s+[A-ZƏÜÖĞIŞÇА-ЯЁ][\wəüöğışçа-яё]+)?)/i);
+ if(nmM)r.name=nmM[1];else{const first=src.split(/[,;\n]|\s(?=\+?\d)/)[0].trim();if(first&&!/\d/.test(first)&&first.length<40&&first.split(/\s+/).length<=4&&!new RegExp(MONTHS.map(x=>x.join('|')).join('|'),'i').test(first))r.name=first}
+ return r}
+
+/* navigation */
+const views=['today','list','form','detail','exp','rep','set'];
+function go(v){for(const x of views)$('v-'+x).hidden=x!==v;
+ document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.go===v||(v==='detail'&&b.dataset.go==='list'))));
+ if(v==='form'&&!editId)resetForm(); if(v==='rep')renderRep(); if(v==='set')requestAnimationFrame(sizeO); if(v==='exp')renderExp(); if(v==='today')renderToday(); scrollTo(0,0);}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){if(t.dataset.go==='form')editId=null;go(t.dataset.go);}});
+
+/* list */
+function renderList(){
+ const q=$('q').value.trim().toLowerCase(),f=$('flt').value,t=today();
+ let rows=B.filter(b=>{
+  if(q&&!((b.name||'').toLowerCase().includes(q)||(b.phone||'').includes(q)))return false;
+  if(f==='cancelled')return b.status==='cancelled';
+  if(b.status==='cancelled'&&f!=='all')return false;
+  if(f==='up')return (b.checkOut||'')>=t;
+  if(f==='debt')return num(b.total)-num(b.paid)>0;
+  return true;});
+ rows.sort((a,c)=>f==='up'?(a.checkIn||'').localeCompare(c.checkIn||''):(c.checkIn||'').localeCompare(a.checkIn||''));
+ $('list').innerHTML=rows.length?rows.map(b=>{const rest=num(b.total)-num(b.paid);
+  return `<article class="card bk" data-id="${esc(b.id)}" tabindex="0"><div class="row"><h3 class="sp">${isBlack(b)?'⛔ ':''}${esc(b.name||'Adsız')}</h3>${b.status==='cancelled'?'<span class="pill">Ləğv</span>':b.status==='in'?'<span class="pill ok">Evdədir</span>':rest>0?`<span class="pill warn">Qalıq ${esc(man(rest))}</span>`:'<span class="pill ok">Ödənilib</span>'}</div>
+  <div class="muted">${esc(fmtD(b.checkIn))} – ${esc(fmtD(b.checkOut))} · ${esc(b.guests||'?')} nəfər${b.phone?' · '+esc(b.phone):''}</div>
+  <div class="sum"><div>Məbləğ<span class="money">${esc(man(b.total))}</span></div><div>Alınıb<span class="money">${esc(man(b.paid))}</span></div><div>Sənədlər<span>${b.idPhoto?'🪪':'—'} ${b.contract?'📄':''}</span></div></div></article>`}).join('')
+  :`<div class="card muted">${B.length?'Bu filtrdə bron yoxdur.':'Hələ bron yoxdur. «+ Yeni bron» düyməsini basın.'}</div>`;}
+$('q').oninput=renderList;$('flt').onchange=renderList;
+$('list').addEventListener('click',e=>{const c=e.target.closest('.bk');if(c)openDetail(c.dataset.id)});
+$('list').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.bk');if(c)openDetail(c.dataset.id)}});
+
+/* form */
+const F=['name','phone','guests','idNo','fin','birth','status','checkIn','checkOut','total','paid','notes'];
+function resetForm(){$('bf').reset();$('voice').value='';$('aiSt').textContent='';$('saveSt').textContent='';$('fTitle').textContent='Yeni bron';idAsset=null;idBlob=null;$('idPrev').style.display='none';$('f_status').value='planned';$('known').hidden=true;$('blk').hidden=true;$('ovl').hidden=true;ovlArm=false}
+function fillForm(b){for(const k of F)$('f_'+k).value=b[k]??'';$('fTitle').textContent='Düzəliş: '+(b.name||'');idAsset=b.idPhoto||null;
+ if(idAsset){$('idPrev').src=U(idAsset);$('idPrev').style.display='block'}else $('idPrev').style.display='none';knownGuest();checkOverlap();}
+function setIf(k,v){if(v!==undefined&&v!==null&&v!==''&&v!==0)$('f_'+k).value=v}
+$('bf').onsubmit=async e=>{e.preventDefault();if(!db){$('saveSt').textContent='Baza qoşulmayıb.';return}
+ const o={};for(const k of F)o[k]=$('f_'+k).value.trim();o.guests=num(o.guests);o.total=num(o.total);o.paid=num(o.paid);
+ if(o.checkOut&&o.checkIn&&o.checkOut<=o.checkIn){$('saveSt').textContent='Çıxış tarixi girişdən sonra olmalıdır.';return}
+ if(o.status!=='cancelled'&&!ovlArm&&overlaps(o.checkIn,o.checkOut,editId).length){checkOverlap();ovlArm=true;$('saveSt').textContent='Tarixlər başqa bronla üst-üstə düşür. Əminsinizsə, yenə basın.';return}
+ const old=editId?B.find(x=>x.id===editId):null;
+ o.idPhoto=idAsset||old?.idPhoto||null;o.black=old?.black||false;o.blackReason=old?.blackReason||'';o.contract=old?.contract||null;o.contractAt=old?.contractAt||null;o.createdAt=old?.createdAt||Date.now();o.updatedAt=Date.now();
+ $('saveSt').textContent='Saxlanılır…';
+ try{const id=editId||('b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));await db.doc('bookings/'+id).set(o);$('saveSt').textContent='';editId=null;openDetail(id)}
+ catch(err){$('saveSt').textContent=err?.code==='quota_exceeded'?'Yer dolub: köhnə bronları silin.':'Saxlamaq alınmadı, yenidən cəhd edin.'}};
+
+$('idFile').onchange=async()=>{const f=$('idFile').files[0];if(!f)return;idBlob=f;$('idPrev').src=URL.createObjectURL(f);$('idPrev').style.display='block';
+ $('aiSt').textContent='Şəkil saxlanılır…';try{const a=await assets.upload(f);idAsset=a.id}catch{$('aiSt').textContent='Şəkli saxlamaq alınmadı.';return}
+ const st=t=>$('aiSt').textContent=t;st('Oxuma proqramı yüklənir… (ilk dəfə 10–20 saniyə)');
+ try{const r=await readID(f,st);
+  if(!r){st('Şəkil saxlanıldı, amma yazını oxumaq olmadı. Arxa tərəfi düz, işıqlı yerdə, kölgəsiz çəkin — və ya sahələri əl ilə doldurun.');return}
+  setIf('name',r.name);setIf('idNo',r.idNo);setIf('fin',r.fin);if(r.birth)setIf('birth',r.birth);
+  st('Vəsiqədən oxundu — yoxlayın. Adda ə, ş, ç, ğ, ı, ö, ü hərflərini düzəldin (vəsiqənin bu hissəsində onlar olmur).');knownGuest()}
+ catch(e){st(navigator.onLine?'Oxumaq alınmadı — sahələri əl ilə doldurun.':'İnternet yoxdur: şəkil saxlanıldı, sahələri əl ilə doldurun.')}};
+
+$('parseB').onclick=()=>{const t=$('voice').value.trim();if(!t){$('aiSt').textContent='Əvvəlcə qeydi yazın və ya deyin.';return}
+ const r=parseNote(t);setIf('name',r.name);setIf('phone',r.phone);setIf('guests',r.guests);setIf('checkIn',r.checkIn);setIf('checkOut',r.checkOut);setIf('total',r.total);setIf('paid',r.paid);
+ const got=['name','phone','guests','checkIn','total','paid'].filter(k=>r[k]).length;
+ $('aiSt').textContent=got?'Doldurulan sahələr: '+got+' — yoxlayın və saxlayın.':'Heç nə tapılmadı. Nümunə: «Anar, 0501234567, 12 nəfər, 20-22 dekabr, 400 manat, 100 beh».';knownGuest();checkOverlap()};
+
+/* detail */
+function openDetail(id){const b=B.find(x=>x.id===id);if(!b)return;const same=cur&&cur.id===id&&!$('v-detail').hidden;cur=b;if(!same)go('detail');
+ $('dName').textContent=b.name||'Adsız';const rest=num(b.total)-num(b.paid);
+ const kv=[['Tarixlər',fmtD(b.checkIn)+' – '+fmtD(b.checkOut)+' ('+nights(b)+' gecə)'],['Qonaq',b.guests||'—'],['Telefon',b.phone||'—'],['Vəsiqə №',b.idNo||'—'],['FİN',b.fin||'—'],['Doğum',fmtD(b.birth)],['Məbləğ',man(b.total)],['Alınıb',man(b.paid)],['Qalıq',man(rest)],['Status',STAT[b.status]||'—'],['Qeyd',b.notes||'—']];
+ $('dKv').innerHTML=kv.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+ $('dId').innerHTML=b.idPhoto?`<a href="${esc(U(b.idPhoto))}" target="_blank"><img src="${esc(U(b.idPhoto))}" alt="Vəsiqə"></a>`:'<p class="muted">Şəkil yoxdur. «Düzəliş et» ilə əlavə edin.</p>';
+ $('dCon').innerHTML=b.contract?`<a href="${esc(U(b.contract))}" target="_blank"><img src="${esc(U(b.contract))}" alt="Müqavilə" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Faylı açmaq üçün toxunun'}))"></a><p class="note">Saxlanılıb: ${esc(b.contractAt?new Date(b.contractAt).toLocaleString('az'):'')}</p>`+'<div class="row" style="margin-top:8px"><button class="btn alt" id="dlB">⬇️ Endir</button><button class="btn" style="background:#25D366" id="shB">📤 Qonağa göndər</button></div>':'<p class="muted">Müqavilə hələ yoxdur.</p>';
+ $('ctext').textContent=fillTpl(b);renderActions(b);renderBl(b);if(!same){$('docSt').textContent='';$('signBox').open=false}
+ const fn='muqavile-'+(b.name||'qonaq').replace(/[^\wəğıöşüçƏĞIÖŞÜÇ-]+/g,'_')+'.png';
+ const blobOf=()=>tx('files','readonly',s=>s.get(b.contract));
+ const dl=$('dlB');if(dl)dl.onclick=async()=>{try{const bl=await blobOf();saveBlob(bl,fn.replace(/\.png$/,bl.type==='application/pdf'?'.pdf':bl.type==='image/jpeg'?'.jpg':'.png'))}catch{$('docSt').textContent='Endirmək alınmadı.'}};
+ const sh=$('shB');if(sh)sh.onclick=async()=>{try{const bl=await blobOf();if(!await shareBlob(bl,fn,'Müqavilə'))$('docSt').textContent='Bu telefonda birbaşa göndərmək olmur — «Endir» basın və WhatsApp-da fayl kimi göndərin.'}catch(e){if(e?.name!=='AbortError')$('docSt').textContent='Göndərmək alınmadı.'}};}
+$('editB').onclick=()=>{if(!cur)return;editId=cur.id;go('form');fillForm(cur)};
+let delArm=0;$('delB').onclick=async()=>{if(!cur)return;if(Date.now()-delArm>4000){delArm=Date.now();$('delB').textContent='Əminsiniz? Yenə basın';return}
+ try{await db.doc('bookings/'+cur.id).delete();$('delB').textContent='Sil';go('list')}catch{$('delB').textContent='Silmək alınmadı'}};
+
+function fillTpl(b,tpl){const MN=['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'];const ds=x=>x?(+x.slice(8,10))+' '+MN[+x.slice(5,7)-1]+' '+x.slice(0,4)+'-cı il':'';const g=nights(b);
+ const m={xerite:S.map||'',wifi:S.wifi,wifi_parol:S.wpass,giris_saat:S.tin||'14:00',cixis_saat:S.tout||'12:00',gun:g||'',gunluk:g?Math.round(num(b.total)/g):'',mebleg_n:Math.round(num(b.total))||'',giris_s:ds(b.checkIn),cixis_s:ds(b.checkOut),tarix_s:ds(today()),sahib_sv:S.sv,sahib_tel:S.otel,ad:b.name,telefon:b.phone,vesiqe:b.idNo,fin:b.fin,dogum:fmtD(b.birth),giris:fmtD(b.checkIn),cixis:fmtD(b.checkOut),qonaq:b.guests,mebleg:man(b.total),beh:man(b.paid),qaliq:man(num(b.total)-num(b.paid)),sahib:S.owner,unvan:S.addr,tarix:fmtD(today())};
+ return (tpl||S.tpl||DEF_TPL).replace(/\{(\w+)\}/g,(x,k)=>k in m?String(m[k]||'________'):x)}
+
+/* today */
+function tItem(b,txt){const rest=num(b.total)-num(b.paid);return `<div class="ti" data-id="${esc(b.id)}" tabindex="0"><span class="ic">${txt}</span><div class="sp"><b>${isBlack(b)?'⛔ ':''}${esc(b.name||'Adsız')}</b><div class="muted">${esc(fmtD(b.checkIn))} – ${esc(fmtD(b.checkOut))} · ${esc(b.guests||'?')} nəfər${rest>0?' · qalıq '+esc(man(rest)):''}</div></div></div>`}
+function renderToday(){const t=today(),tm=addDays(t,1),wk=addDays(t,7);const act=B.filter(b=>b.status!=='cancelled');
+ const d=new Date();const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'],WD=['bazar','bazar ertəsi','çərşənbə axşamı','çərşənbə','cümə axşamı','cümə','şənbə'];$('tTitle').textContent='Bu gün, '+d.getDate()+' '+MON[d.getMonth()]+', '+WD[d.getDay()];
+ const day=x=>[...act.filter(b=>b.checkIn===x).map(b=>tItem(b,'🟢')),...act.filter(b=>b.checkOut===x).map(b=>tItem(b,'🔴')),...act.filter(b=>b.checkIn<x&&b.checkOut>x).map(b=>tItem(b,'🏠'))].join('');
+ $('tToday').innerHTML=day(t)||'<p class="muted" style="margin:0">Bu gün giriş və çıxış yoxdur.</p>';
+ $('tTom').innerHTML=day(tm)||'<p class="muted" style="margin:0">Sabah boşdur.</p>';
+ const debt=act.filter(b=>num(b.total)-num(b.paid)>0&&b.checkOut>=addDays(t,-30)).sort((a,c)=>(a.checkIn||'').localeCompare(c.checkIn||''));
+ $('tDebt').innerHTML=debt.map(b=>tItem(b,'💰')).join('')||'<p class="muted" style="margin:0">Borc yoxdur 👍</p>';
+ const w=act.filter(b=>b.checkIn>tm&&b.checkIn<=wk).sort((a,c)=>a.checkIn.localeCompare(c.checkIn));
+ $('tWeek').innerHTML=w.map(b=>tItem(b,'📅')).join('')||'<p class="muted" style="margin:0">Yaxın həftə bron yoxdur.</p>'}
+$('v-today').addEventListener('click',e=>{const c=e.target.closest('.ti');if(c)openDetail(c.dataset.id)});
+$('v-today').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.ti');if(c)openDetail(c.dataset.id)}});
+
+/* detail actions */
+function renderActions(b){const p=tel(b.phone),rest=num(b.total)-num(b.paid);let h='';
+ if(p)h+=`<a class="btn" href="tel:+${esc(p)}">📞 Zəng</a><a class="btn" style="background:#25D366" href="https://wa.me/${esc(p)}" target="_blank" rel="noopener">💬 WhatsApp</a>`;
+ if(b.status==='planned')h+='<button class="btn alt" data-act="in">✅ Gəldi</button>';
+ if(b.status==='in'||b.status==='planned')h+='<button class="btn alt" data-act="done">🏁 Çıxdı</button>';
+ if(rest>0)h+=`<button class="btn alt" data-act="paid">💰 Qalığı aldım (${esc(man(rest))})</button>`;
+ $('dAct').innerHTML=h;$('actSt').textContent=p?'Telefon: +'+p:'';
+ $('dWa').innerHTML=p?[['w1','✅ Təsdiq'],['w4','📶 Giriş: Wi-Fi, saat'],['w2','📍 Ünvan, qaydalar'],['w5','⏰ Çıxış xatırlatması'],['w3','🙏 Təşəkkür']].map(([k,l])=>`<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${esc(p)}?text=${encodeURIComponent(fillTpl(b,S[k]||WA[k]))}">${l}</a>`).join(''):'';
+ $('waNote').textContent=p?'Mesaj hazır açılır — WhatsApp-da yalnız «Göndər» basın. Mətnləri Ayarlarda dəyişə bilərsiniz.':'WhatsApp üçün bronda telefon nömrəsi yazın.'}
+$('dAct').addEventListener('click',async e=>{const a=e.target.closest('[data-act]');if(!a||!cur||!db)return;const k=a.dataset.act;
+ const up=k==='paid'?{paid:num(cur.total)}:{status:k};a.disabled=true;
+ try{await db.doc('bookings/'+cur.id).update({...up,updatedAt:Date.now()});$('actSt').textContent=k==='paid'?'Qalıq alındı ✔':k==='in'?'Qonaq gəldi ✔':'Qonaq çıxdı ✔'}catch{$('actSt').textContent='Alınmadı, yenidən cəhd edin.';a.disabled=false}});
+
+/* blacklist */
+function blackOf(phone,idNo,skip){const p=tel(phone),idn=String(idNo||'').trim().toUpperCase();
+ return B.find(b=>b.black&&b.id!==skip&&((p.length>=11&&tel(b.phone)===p)||(idn.length>5&&(b.idNo||'').toUpperCase()===idn)))||null}
+const isBlack=b=>b.black||!!blackOf(b.phone,b.idNo,b.id);
+function renderBl(b){const own=b.black,other=!own&&blackOf(b.phone,b.idNo,b.id);
+ $('blForm').hidden=true;
+ if(own)$('blState').innerHTML=`<p style="margin:0 0 8px;color:#c0392b"><b>⛔ Bu qonaq qara siyahıdadır.</b>${b.blackReason?'<br>Səbəb: '+esc(b.blackReason):''}</p><button class="btn alt" id="blOff" type="button">Qara siyahıdan çıxar</button>`;
+ else if(other)$('blState').innerHTML=`<p style="margin:0;color:#c0392b"><b>⛔ Diqqət:</b> bu telefon və ya vəsiqə qara siyahıdadır (${esc(fmtD(other.checkIn))}${other.blackReason?': '+esc(other.blackReason):''}).</p>`;
+ else $('blState').innerHTML='<p class="muted" style="margin:0 0 8px">Problem yaradan qonağı qeyd edin — növbəti bronda xəbərdarlıq çıxacaq.</p><button class="btn alt" id="blOn" type="button">⛔ Qara siyahıya sal</button>';}
+$('blCard').addEventListener('click',async e=>{if(!cur||!db)return;
+ if(e.target.id==='blOn'){$('blForm').hidden=false;$('blReason').focus()}
+ if(e.target.id==='blCancel')$('blForm').hidden=true;
+ if(e.target.id==='blSave'||e.target.id==='blOff'){const on=e.target.id==='blSave';e.target.disabled=true;
+  try{await db.doc('bookings/'+cur.id).update({black:on,blackReason:on?$('blReason').value.trim():'',updatedAt:Date.now()})}catch{e.target.disabled=false;$('actSt').textContent='Alınmadı, yenidən cəhd edin.'}}});
+function renderBlList(){const rows=B.filter(b=>b.black);$('blList').innerHTML=rows.length?rows.map(b=>`<div class="ti" data-id="${esc(b.id)}" tabindex="0" style="cursor:pointer"><span class="ic">⛔</span><div class="sp"><b>${esc(b.name||'Adsız')}</b><div class="muted">${esc(b.phone||'')}${b.idNo?' · '+esc(b.idNo):''}${b.blackReason?' · '+esc(b.blackReason):''}</div></div></div>`).join(''):'<p class="muted" style="margin:0">Qara siyahı boşdur.</p>'}
+$('blList').addEventListener('click',e=>{const c=e.target.closest('.ti');if(c)openDetail(c.dataset.id)});
+
+/* calendar */
+let calM=today().slice(0,7),calSel=null;
+const active=()=>B.filter(b=>b.status!=='cancelled'&&b.checkIn&&b.checkOut);
+const onNight=d=>active().filter(b=>b.checkIn<=d&&d<b.checkOut);
+function overlaps(ci,co,skip){return active().filter(b=>b.id!==skip&&b.checkIn<co&&ci<b.checkOut)}
+function renderCal(){const [y,m]=calM.split('-').map(Number);const MON=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+ $('cTitle').textContent=MON[m-1]+' '+y;const first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),off=(first.getDay()+6)%7,t=today();
+ let h=['B.e','Ç.a','Çər','C.a','Cüm','Şən','Baz'].map(w=>`<span class="wd">${w}</span>`).join('')+'<span class="pad"></span>'.repeat(off);
+ for(let d=1;d<=days;d++){const ds=y+'-'+pad(m)+'-'+pad(d),o=onNight(ds);const cls=[o.length>1?'over':o.length?'busy':'',ds===t?'today':'',ds===calSel?'sel':''].join(' ');
+  h+=`<button type="button" class="${cls}" data-d="${ds}" aria-label="${d} ${MON[m-1]}${o.length?', '+o.length+' bron':''}">${d}${o.length?`<small>${esc((o[0].name||'').split(' ')[0])}</small>`:''}</button>`}
+ $('cal').innerHTML=h;renderCalDay()}
+function renderCalDay(){if(!calSel){$('cDay').innerHTML='';return}const t=calSel;
+ const items=[...active().filter(b=>b.checkIn===t).map(b=>tItem(b,'🟢')),...active().filter(b=>b.checkOut===t).map(b=>tItem(b,'🔴')),...active().filter(b=>b.checkIn<t&&b.checkOut>t).map(b=>tItem(b,'🏠'))].join('');
+ $('cDay').innerHTML=`<div class="card tday"><h3>${esc(fmtD(t))}</h3>${items||'<p class="muted" style="margin:0 0 8px">Bu gün boşdur.</p>'}<button class="btn acc" type="button" id="cAdd" style="margin-top:8px">+ Bu tarixə bron</button></div>`}
+$('cal').addEventListener('click',e=>{const c=e.target.closest('[data-d]');if(!c)return;calSel=c.dataset.d;renderCal()});
+$('cDay').addEventListener('click',e=>{if(e.target.id==='cAdd'){editId=null;go('form');$('f_checkIn').value=calSel;$('f_checkOut').value=addDays(calSel,1);checkOverlap();return}const c=e.target.closest('.ti');if(c)openDetail(c.dataset.id)});
+$('cPrev').onclick=()=>{const [y,m]=calM.split('-').map(Number);const d=new Date(y,m-2,1);calM=d.getFullYear()+'-'+pad(d.getMonth()+1);renderCal()};
+$('cNext').onclick=()=>{const [y,m]=calM.split('-').map(Number);const d=new Date(y,m,1);calM=d.getFullYear()+'-'+pad(d.getMonth()+1);renderCal()};
+function setMode(cal){$('calBox').hidden=!cal;$('listBox').hidden=cal;$('mCal').className='btn'+(cal?'':' alt');$('mList').className='btn'+(cal?' alt':'');if(cal)renderCal()}
+$('mList').onclick=()=>setMode(false);$('mCal').onclick=()=>setMode(true);
+
+/* overlap warning */
+let ovlArm=false;
+function checkOverlap(){const ci=$('f_checkIn').value,co=$('f_checkOut').value,box=$('ovl');ovlArm=false;
+ if(!ci||!co||co<=ci||$('f_status').value==='cancelled'){box.hidden=true;return[]}
+ const o=overlaps(ci,co,editId);if(!o.length){box.hidden=true;return o}
+ box.hidden=false;box.innerHTML='<b style="color:#c0392b">⚠️ Bu tarixlər doludur:</b>'+o.map(b=>`<div class="muted">${esc(b.name||'Adsız')} · ${esc(fmtD(b.checkIn))} – ${esc(fmtD(b.checkOut))}</div>`).join('')+'<div class="note">Yenə də saxlamaq üçün «Yadda saxla»nı iki dəfə basın.</div>';return o}
+['f_checkIn','f_checkOut','f_status'].forEach(k=>$(k).addEventListener('change',checkOverlap));
+
+/* returning guest */
+function knownGuest(){const p=tel($('f_phone').value),idn=$('f_idNo').value.trim().toUpperCase(),box=$('known');
+ const bl=blackOf($('f_phone').value,$('f_idNo').value,editId);$('blk').hidden=!bl;if(bl)$('blk').innerHTML=`<b style="color:#c0392b">⛔ Qara siyahı!</b> ${esc(bl.name||'')} · ${esc(fmtD(bl.checkIn))}${bl.blackReason?'<br>Səbəb: '+esc(bl.blackReason):''}`;
+ const prev=B.filter(b=>b.id!==editId&&((p.length>=11&&tel(b.phone)===p)||(idn.length>5&&(b.idNo||'').toUpperCase()===idn))).sort((a,c)=>(c.checkIn||'').localeCompare(a.checkIn||''));
+ if(!prev.length){box.hidden=true;return}const g=prev[0];
+ box.hidden=false;box.innerHTML=`<b>Tanış qonaq: ${esc(g.name||'')}</b><div class="muted">${prev.length} dəfə gəlib, son dəfə ${esc(fmtD(g.checkIn))}${g.notes?' · '+esc(g.notes):''}</div><button class="btn" type="button" id="useKnown" style="margin-top:8px">Məlumatları doldur</button>`;
+ $('useKnown').onclick=()=>{for(const k of['name','phone','idNo','fin','birth'])if(!$('f_'+k).value&&g[k])$('f_'+k).value=g[k];if(!idAsset&&g.idPhoto){idAsset=g.idPhoto;$('idPrev').src=U(g.idPhoto);$('idPrev').style.display='block'}box.innerHTML='<b>Doldurulub ✔</b> Tarixləri və məbləği yazın.'}}
+$('f_phone').addEventListener('input',knownGuest);$('f_idNo').addEventListener('input',knownGuest);
+
+/* signature */
+const cv=$('sig'),cx=cv.getContext('2d');let drawing=false,inked=false;
+function sizeSig(){const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*2;cv.height=r.height*2;cx.lineWidth=5;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#111';inked=false}
+$('signBox').addEventListener('toggle',()=>{if($('signBox').open)requestAnimationFrame(sizeSig)});
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*2,(e.clientY-r.top)*2]};
+cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);cx.beginPath();cx.moveTo(x,y)});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=pt(e);cx.lineTo(x,y);cx.stroke();inked=true});
+cv.addEventListener('pointerup',()=>drawing=false);cv.addEventListener('pointercancel',()=>drawing=false);
+$('sigClr').onclick=sizeSig;
+$('signSave').onclick=async()=>{if(!cur)return;if(!inked){$('docSt').textContent='Əvvəlcə imza atın.';return}if(!assets){$('docSt').textContent='Fayl saxlamaq bu görünüşdə mümkün deyil.';return}
+ $('signSave').disabled=true;$('docSt').textContent='Müqavilə hazırlanır…';
+ try{const W=1240,H=1754,M=90,LH=31,pages=[];let g,y;
+  const np=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#111';g.font='23px Inter, sans-serif';pages.push(c);y=100};np();
+  for(const para of fillTpl(cur).split('\n')){if(!para.trim()){y+=LH*0.5;continue}
+   const head=/^(\d+\.\s|Mənzil kirayə|Digər Şərtlər)/.test(para)&&para.length<70;g.font=(head?'700 ':'')+'23px Inter, sans-serif';
+   let line='';for(const w of para.split(' ')){const t=line?line+' '+w:w;if(g.measureText(t).width>W-2*M&&line){if(y>H-90)np(),g.font=(head?'700 ':'')+'23px Inter, sans-serif';g.fillText(line,M,y);y+=LH;line=w}else line=t}
+   if(y>H-90){np();g.font=(head?'700 ':'')+'23px Inter, sans-serif'}g.fillText(line,M,y);y+=LH}
+  if(y>H-360)np();y+=30;g.font='600 24px Inter, sans-serif';g.fillStyle='#111';
+  const sw=440,sh=Math.round(sw*cv.height/cv.width);
+  g.fillText('Kirayəçinin imzası:',M,y);g.drawImage(cv,M,y+10,sw,sh);
+  g.fillText('Kirayəyə verənin imzası:',W/2+20,y);
+  if(S.ownerSig){try{const im=new Image();im.src=U(S.ownerSig);await im.decode();g.drawImage(im,W/2+20,y+10,sw,sw*im.height/im.width)}catch{}}
+  g.font='20px Inter, sans-serif';g.fillStyle='#555';g.fillText('Elektron imza: '+new Date().toLocaleString('az')+' · '+pages.length+' səhifə',M,H-50);
+  const all=document.createElement('canvas');all.width=W;all.height=H*pages.length+20*(pages.length-1);const ag=all.getContext('2d');ag.fillStyle='#ccc';ag.fillRect(0,0,all.width,all.height);
+  pages.forEach((c,i)=>ag.drawImage(c,0,i*(H+20)));
+  const blob=await new Promise(r=>all.toBlob(r,'image/png'));const a=await assets.upload(blob);
+  await db.doc('bookings/'+cur.id).update({contract:a.id,contractAt:Date.now()});$('docSt').textContent='Müqavilə imzalandı və saxlanıldı.'}
+ catch{$('docSt').textContent='Saxlamaq alınmadı, yenidən cəhd edin.'}
+ finally{$('signSave').disabled=false}};
+$('conFile').onchange=async()=>{const f=$('conFile').files[0];if(!f||!cur)return;if(!assets){$('docSt').textContent='Fayl saxlamaq bu görünüşdə mümkün deyil.';return}
+ $('docSt').textContent='Yüklənir…';try{const a=await assets.upload(f);await db.doc('bookings/'+cur.id).update({contract:a.id,contractAt:Date.now()});$('docSt').textContent='Müqavilə saxlanıldı.'}catch{$('docSt').textContent='Yükləmək alınmadı.'}};
+
+/* expenses */
+$('e_date').value=today();$('eMonth').value=$('rMonth').value=today().slice(0,7);
+$('ef').onsubmit=async e=>{e.preventDefault();if(!db)return;const o={date:$('e_date').value,cat:$('e_cat').value,amount:num($('e_amount').value),note:$('e_note').value.trim(),createdAt:Date.now()};
+ try{await db.collection('expenses').doc('e'+Date.now().toString(36)).set(o);$('e_amount').value='';$('e_note').value=''}catch{alertBox('Xərci saxlamaq alınmadı.')}};
+function alertBox(t){$('conn').textContent=t}
+function renderExp(){const m=$('eMonth').value;const rows=E.filter(x=>(x.date||'').startsWith(m)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const tot=rows.reduce((s,x)=>s+num(x.amount),0);
+ $('exList').innerHTML=(rows.length?rows.map(x=>`<div class="ex"><div class="sp"><b>${esc(x.cat)}</b> <span class="muted">${esc(fmtD(x.date))}${x.note?' · '+esc(x.note):''}</span></div><span class="money">${esc(man(x.amount))}</span><button class="btn red" style="min-height:40px;padding:6px 10px" data-del="${esc(x.id)}" aria-label="Sil">✕</button></div>`).join(''):'<p class="muted" style="margin:0">Bu ay xərc yoxdur.</p>')+`<div class="row" style="margin-top:10px"><b class="sp">Cəmi</b><span class="money">${esc(man(tot))}</span></div>`}
+$('eMonth').onchange=renderExp;
+$('exList').addEventListener('click',async e=>{const d=e.target.closest('[data-del]');if(!d)return;if(d.dataset.arm){try{await db.doc('expenses/'+d.dataset.del).delete()}catch{}}else{d.dataset.arm=1;d.textContent='Sil?'}});
+
+/* report */
+function renderRep(){const m=$('rMonth').value;const bk=B.filter(b=>b.status!=='cancelled'&&(b.checkIn||'').startsWith(m));
+ const inc=bk.reduce((s,b)=>s+num(b.total),0),got=bk.reduce((s,b)=>s+num(b.paid),0),ex=E.filter(x=>(x.date||'').startsWith(m)).reduce((s,x)=>s+num(x.amount),0);
+ const n=bk.reduce((s,b)=>s+nights(b),0),net=inc-ex;
+ $('rep').innerHTML=[['Gəlir',inc],['Alınıb',got],['Xərclər',ex],['Xalis mənfəət',net]].map(([k,v])=>`<div class="card"><span class="muted">${k}</span><b style="${k==='Xalis mənfəət'?'color:'+(v>=0?'var(--ok)':'#c0392b'):''}">${esc(man(v))}</b></div>`).join('');
+ const cats={};E.filter(x=>(x.date||'').startsWith(m)).forEach(x=>cats[x.cat]=(cats[x.cat]||0)+num(x.amount));const mx=Math.max(1,...Object.values(cats));
+ $('rep2').innerHTML=`<p style="margin:0 0 8px"><b>${bk.length}</b> bron · <b>${n}</b> gecə · alınmalı qalıq <span class="money">${esc(man(inc-got))}</span></p>`+(Object.keys(cats).length?Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div style="margin-top:10px"><div class="row"><span class="sp">${esc(c)}</span><span class="money">${esc(man(v))}</span></div><div class="bar"><i style="width:${(v/mx*100).toFixed(1)}%"></i></div></div>`).join(''):'<p class="muted" style="margin:0">Bu ay xərc qeyd olunmayıb.</p>')}
+$('rMonth').onchange=renderRep;
+
+/* settings */
+$('sf').onsubmit=async e=>{e.preventDefault();if(!db)return;const o={...S,owner:$('s_owner').value.trim(),addr:$('s_addr').value.trim(),sv:$('s_sv').value.trim(),otel:$('s_otel').value.trim(),tpl:$('s_tpl').value,wifi:$('s_wifi').value.trim(),wpass:$('s_wpass').value.trim(),tin:$('s_in').value||'14:00',tout:$('s_out').value||'12:00',map:$('s_map').value.trim(),lang:$('s_lang').value,w4:$('s_w4').value,w5:$('s_w5').value,w1:$('s_w1').value,w2:$('s_w2').value,w3:$('s_w3').value};
+ $('setSt').textContent='Saxlanılır…';try{await db.doc('settings/main').set(o);$('setSt').textContent='Saxlanıldı.'}catch{$('setSt').textContent='Saxlamaq alınmadı.'}};
+function fillSet(){$('s_map').value=S.map||'';$('s_lang').value=S.lang||'az-AZ';$('hSub').textContent=S.owner?(S.owner.split(' ').slice(0,2).join(' ')+' · məlumatlar bu telefonda'):'Məlumatlar yalnız bu telefonda saxlanılır';$('s_owner').value=S.owner||'';$('s_addr').value=S.addr||'';$('s_sv').value=S.sv||'';$('s_otel').value=S.otel||'';if(S.ownerSig){$('oSigImg').src=U(S.ownerSig);$('oSigImg').style.display='block'}$('s_tpl').value=S.tpl||DEF_TPL;$('s_w1').value=S.w1||WA.w1;$('s_w4').value=S.w4||WA.w4;$('s_w5').value=S.w5||WA.w5;$('s_wifi').value=S.wifi||'';$('s_wpass').value=S.wpass||'';$('s_in').value=S.tin||'14:00';$('s_out').value=S.tout||'12:00';$('s_w2').value=S.w2||WA.w2;$('s_w3').value=S.w3||WA.w3}
+fillSet();
+
+/* owner signature */
+const oc=$('osig'),og=oc.getContext('2d');let oDraw=false,oInk=false;
+function sizeO(){const r=oc.getBoundingClientRect();if(!r.width)return;oc.width=r.width*2;oc.height=r.height*2;og.lineWidth=5;og.lineCap='round';og.lineJoin='round';og.strokeStyle='#111';oInk=false}
+const opt=e=>{const r=oc.getBoundingClientRect();return[(e.clientX-r.left)*2,(e.clientY-r.top)*2]};
+oc.addEventListener('pointerdown',e=>{if(!oc.width||oc.width===300)sizeO();oDraw=true;oc.setPointerCapture(e.pointerId);const[x,y]=opt(e);og.beginPath();og.moveTo(x,y)});
+oc.addEventListener('pointermove',e=>{if(!oDraw)return;const[x,y]=opt(e);og.lineTo(x,y);og.stroke();oInk=true});
+oc.addEventListener('pointerup',()=>oDraw=false);oc.addEventListener('pointercancel',()=>oDraw=false);
+$('osClr').onclick=sizeO;
+$('osSave').onclick=async()=>{if(!oInk){$('setSt').textContent='Əvvəlcə imza çəkin.';return}if(!db)return;
+ $('setSt').textContent='İmza saxlanılır…';try{const bl=await new Promise(r=>oc.toBlob(r,'image/png'));const a=await assets.upload(bl);S={...S,ownerSig:a.id};await db.doc('settings/main').set({...S});$('setSt').textContent='İmza saxlanıldı ✔';sizeO()}catch{$('setSt').textContent='Saxlamaq alınmadı.'}};
+
+/* dictation: browser speech recognition */
+let partialBase='',rec=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){$('micB').hidden=false}
+$('micB').onclick=()=>{if(rec){rec.stop();return}
+ rec=new SR();rec.lang=S.lang||'az-AZ';rec.interimResults=true;rec.continuous=true;partialBase=$('voice').value;
+ rec.onresult=e=>{let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else part+=t}
+  if(fin)partialBase=(partialBase?partialBase+' ':'')+fin.trim();$('voice').value=(partialBase+(part?' '+part:'')).trim()};
+ rec.onerror=e=>{$('aiSt').textContent=e.error==='not-allowed'?'Mikrofona icazə verin (brauzer ayarları).':e.error==='network'?'Səslə yazma üçün internet lazımdır.':'Səs tanınmadı — yazı ilə daxil edin.'};
+ rec.onend=()=>{rec=null;$('micB').classList.remove('on');$('micB').textContent='🎤 Səslə de'};
+ try{rec.start();$('micB').classList.add('on');$('micB').textContent='⏹ Dayandır';$('aiSt').textContent='Danışın… bitirəndə «Dayandır» basın.'}catch{rec=null}};
+
+/* PIN */
+const hash=async t=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kk:'+t)))).map(x=>x.toString(16).padStart(2,'0')).join('');
+async function pinState(){const p=await docRef('meta/pin').get();$('pinState').textContent=p?'PIN qoyulub: kabinet açılanda soruşulur.':'PIN yoxdur. Telefonu başqası götürsə, kabinet açıq olacaq.';$('pinOff').hidden=!p;return p}
+$('pinSet').onclick=async()=>{const v=$('pinIn').value.trim();if(!/^\d{4,8}$/.test(v)){$('pinSt').textContent='4–8 rəqəm yazın.';return}
+ const h=await hash(v);await tx('docs','readwrite',s=>s.put({h},'meta/pin'));$('pinIn').value='';$('pinSt').textContent='PIN qoyuldu ✔ Unutmayın: PIN-i bərpa etmək olmur.';pinState()};
+$('pinOff').onclick=async()=>{await tx('docs','readwrite',s=>s.delete('meta/pin'));$('pinSt').textContent='PIN silindi.';pinState()};
+$('lockF').onsubmit=async e=>{e.preventDefault();const p=await docRef('meta/pin').get();if(p&&p.h===await hash($('lockIn').value.trim())){$('lock').hidden=true;$('lockIn').value=''}else{$('lockSt').textContent='PIN səhvdir';$('lockIn').value=''}};
+
+/* backup */
+const b64=bl=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(bl)});
+$('bkOut').onclick=async()=>{$('bkSt').textContent='Hazırlanır…';try{const docs=(await getAll('docs')).filter(([k])=>k!=='meta/pin');const files=[];for(const [k,v] of await getAll('files'))files.push([k,await b64(v)]);
+ const bl=new Blob([JSON.stringify({app:'kiraye-kabinet',v:1,at:new Date().toISOString(),docs,files})],{type:'application/json'});
+ saveBlob(bl,'kabinet-ehtiyat-'+today()+'.json');$('bkSt').textContent='Fayl endirildi ✔ ('+Math.round(bl.size/1024)+' KB). Onu təhlükəsiz yerdə saxlayın: içində qonaqların sənədləri var.'}catch{$('bkSt').textContent='Alınmadı.'}};
+$('bkIn').onchange=async()=>{const f=$('bkIn').files[0];if(!f)return;$('bkSt').textContent='Bərpa olunur…';
+ try{const j=JSON.parse(await f.text());if(j.app!=='kiraye-kabinet')throw 0;
+  for(const [k,v] of j.docs)await tx('docs','readwrite',s=>s.put(v,k));
+  for(const [k,d] of j.files){const bl=await (await fetch(d)).blob();await tx('files','readwrite',s=>s.put(bl,k));URLS[k]=URL.createObjectURL(bl)}
+  $('bkSt').textContent='Bərpa olundu ✔ '+j.docs.filter(([k])=>k.startsWith('bookings/')).length+' bron.';emit()}catch{$('bkSt').textContent='Bu fayl kabinetin ehtiyat faylı deyil.'}$('bkIn').value=''};
+
+/* boot */
+go('today');
+(async()=>{
+ try{idb=await idbOpen()}catch{$('conn').textContent='Bu brauzer məlumat saxlamağa icazə vermir. Chrome-da açın (gizli rejimdə yox).';return}
+ db=dbShim;assets=assetShim;
+ for(const [k,v] of await getAll('files'))URLS[k]=URL.createObjectURL(v);
+ if(await pinState())$('lock').hidden=false;
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
+ $('conn').textContent='';
+ db.doc('settings/main').onSnapshot(s=>{if(s.exists){S={...S,...s.data()};fillSet()}});
+ db.collection('bookings').onSnapshot(s=>{B=s.docs.map(d=>({id:d.id,...d.data()}));renderList();renderBlList();if(!$('v-today').hidden)renderToday();if(!$('calBox').hidden)renderCal();
+   if(cur&&!$('v-detail').hidden){const n=B.find(x=>x.id===cur.id);if(n)openDetail(n.id);else go('list')}
+   if(!$('v-rep').hidden)renderRep()});
+ db.collection('expenses').onSnapshot(s=>{E=s.docs.map(d=>({id:d.id,...d.data()}));if(!$('v-exp').hidden)renderExp();if(!$('v-rep').hidden)renderRep()});
+})();
+}
+</script>
+</body>
+</html>

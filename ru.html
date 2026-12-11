@@ -466,7 +466,7 @@ const I18N = {"az": {"navHouse": "Ev", "navGallery": "Şəkillər", "navPrices":
 function get(o, path) { return path.split('.').reduce((a, k) => (a == null ? a : a[k]), o); }
 let curLang = 'az';
 /* 🔥 ENDİRİMLİ GÜNLƏR — burada yenilə. Nümunə: {date:"2026-12-10", old:150, price:110} */
-const HOT_DATES = [{date:"2026-12-10", old:150, price:110}, {date:"2026-12-11", old:150, price:110}];
+const HOT_DATES = [{date:"2026-12-14", old:150, price:110}, {date:"2026-12-15", old:150, price:110}, {date:"2026-12-16", old:150, price:110}, {date:"2026-12-17", old:150, price:110}, {date:"2026-12-18", old:150, price:110}];
 function renderHot(t) {
   const list = document.getElementById('hot-list'); if (!list) return;
   const today = new Date(); today.setHours(0,0,0,0);

@@ -308,9 +308,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #D99A2B;outline-offset:3p
 .vid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:32px;align-items:center;background:#1F4E4A;color:#fff;border-radius:24px;padding:32px}
 .vid h2{margin:0 0 12px;color:#fff}
 .vid p{margin:0 0 20px;font-size:17px;opacity:.9}
-.vids{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:14px;justify-content:center}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,240px));gap:14px;justify-content:center}
 .vid video{display:block;width:100%;aspect-ratio:9/16;height:auto;border-radius:18px;background:#000;object-fit:cover}
-@media (max-width:760px){.vid{grid-template-columns:1fr;padding:20px;gap:18px}.vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media (max-width:760px){.vid{grid-template-columns:1fr;padding:20px;gap:18px}.vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vids video:first-child{grid-column:1/-1;max-width:420px;margin:0 auto}}
 </style>
 <div class="vid">
 <div>
@@ -319,6 +319,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #D99A2B;outline-offset:3p
 <a class="btn btn-white" href="https://wa.me/994553507887" data-wa target="_blank" rel="noopener" data-i18n="vid.btn">Tarixləri WhatsApp-da soruş</a>
 </div>
 <div class="vids">
+<video src="villa-video-3.mp4" poster="villa-video-3.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Bağ evini videoda görün"></video>
 <video src="villa-video.mp4" poster="villa-video.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Bağ evini videoda görün"></video>
 <video src="villa-video-2.mp4" poster="villa-video-2.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Bağ evini videoda görün"></video>
 </div>
